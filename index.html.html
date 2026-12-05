@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSLIF-P | Onyx Savanna Livelihood Integrated Farming Project</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="OSLIF-P LOGOS/OSLIF-P_Favicon_32px.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="OSLIF-P LOGOS/OSLIF-P_Favicon_64px.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="OSLIF-P LOGOS/OSLIF-P_App_Icon_180px.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="OSLIF-P LOGOS/OSLIF-P_App_Icon_192px.png">
+    <meta name="theme-color" content="#063729">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        onyx: {
+                            forest: '#063729',
+                            forestHover: '#0A4D3A',
+                            emerald: '#15803D',
+                            emeraldBright: '#22C55E',
+                            bgLight: '#F3F5F4',
+                            surfaceLight: '#F7F9F8',
+                            hubBg: '#121212',
+                            hubCard: '#1E1E1E',
+                            hubBorder: '#2E7D32',
+                            gold: '#D4AF37'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        .dark-scroll::-webkit-scrollbar-thumb { background: #333; }
+        .hub-selected { box-shadow: 0 0 0 2px #2E7D32, 0 10px 25px -5px rgba(46, 125, 50, 0.35); }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff !important; }
+        }
+    </style>
+</head>
+<body class="bg-onyx-bgLight text-slate-800 antialiased selection:bg-onyx-forest selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 1: SIGN IN / SIGN UP / PASSWORD RECOVERY (BOTTOM PROMPT)      -->
+    <!-- ===================================================================== -->
+    <div id="screen-login" class="min-h-screen flex items-center justify-center p-4 bg-[#F3F5F4]">
+        <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col items-center text-center gap-2">
+                <img src="OSLIF-P LOGOS/OSLIF-P_Full_Corporate_Logo_White_BG.png" alt="OSLIF-P | Onyx Commodities Investment Ltd" class="w-full max-w-[280px] h-auto object-contain">
+                <p class="text-[11px] text-slate-500 leading-snug">Tamale, Northern Region, Ghana</p>
+            </div>
+            <div class="border-b border-slate-100"></div>
+
+            <!-- Sign In Form -->
+            <form id="form-signin" onsubmit="handleSignIn(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Registered Official Email</label>
+                    <input type="email" id="login-email" required placeholder="Enter registered email" class="w-full bg-white border border-slate-300 text-slate-900 text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-onyx-forest focus:border-onyx-forest transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter account password" class="w-full bg-white border border-slate-300 text-slate-900 text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-onyx-forest focus:border-onyx-forest transition">
+                    <div class="mt-1.5 text-right">
+                        <button type="button" onclick="setAuthMode('recover')" class="text-[11px] font-semibold text-onyx-forest hover:underline">Forgot password?</button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-onyx-forest hover:bg-onyx-forestHover text-white font-semibold text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-[0.99]">
+                    <i class="fa-solid fa-lock text-xs text-emerald-300"></i> Sign In to OSLIF-P
+                </button>
+            </form>
+
+            <!-- Sign Up Form (6 Roles, Select or Type, Capitals, Numbers, Symbols + Confirm Password) -->
+            <form id="form-signup" onsubmit="handleSignUp(event)" class="hidden space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                    <input type="text" id="signup-name" required placeholder="e.g., Amina Fuseini" class="w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-onyx-forest">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Official Email *</label>
+                    <input type="email" id="signup-email" required placeholder="name@onyxcommodities.gh" class="w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-onyx-forest">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Assigned Role (Select or Type) *</label>
+                    <input type="text" id="signup-role" list="signup-role-datalist" required value="Field Officer" placeholder="Select or type assigned role..." class="w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-onyx-forest">
+                    <datalist id="signup-role-datalist">
+                        <option value="Onyx System Administrator"></option>
+                        <option value="Onyx Management"></option>
+                        <option value="Project Coordinator"></option>
+                        <option value="Field Officer"></option>
+                        <option value="Community Farmer Coordinator (CFC)"></option>
+                        <option value="Finance and Aggregation"></option>
+                    </datalist>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Password *</label>
+                    <input type="password" id="signup-password" required minlength="8" placeholder="Include capital, number & symbol (e.g. Onyx@2026)" class="w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-onyx-forest">
+                    <p class="text-[11px] text-slate-500 mt-1">Must include at least 1 uppercase letter, 1 number, and 1 symbol (8+ characters).</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Confirm Password *</label>
+                    <input type="password" id="signup-confirm-password" required minlength="8" placeholder="Re-enter password" class="w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-onyx-forest">
+                </div>
+                <button type="submit" class="w-full bg-onyx-forest hover:bg-onyx-forestHover text-white font-semibold text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-user-plus text-xs text-emerald-300"></i> Register Account
+                </button>
+            </form>
+
+            <!-- Forgot Password Recovery Form -->
+            <form id="form-recover" onsubmit="handlePasswordRecovery(event)" class="hidden space-y-3.5">
+                <div class="text-xs font-bold text-slate-800">Recover Forgotten Password</div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Registered Official Email *</label>
+                    <input type="email" id="recover-email" required placeholder="Enter your registered email" class="w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-onyx-forest">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">New Password *</label>
+                    <input type="password" id="recover-new-password" required minlength="8" placeholder="New password (capital, number & symbol)" class="w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-onyx-forest">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Confirm New Password *</label>
+                    <input type="password" id="recover-confirm-password" required minlength="8" placeholder="Re-enter new password" class="w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-onyx-forest">
+                </div>
+                <button type="submit" class="w-full bg-onyx-forest hover:bg-onyx-forestHover text-white font-semibold text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-key text-xs text-emerald-300"></i> Reset Password
+                </button>
+            </form>
+
+            <!-- Registered Accounts Directory (Saved in localStorage) -->
+            <div class="pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+                    <span class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-users-gear text-onyx-emerald"></i>
+                        <span>Registered Accounts</span>
+                    </span>
+                    <span id="registered-accounts-count" class="text-[11px] text-slate-400">0 created</span>
+                </div>
+                <div id="registered-accounts-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-1 text-xs">
+                    <p class="text-[11px] text-slate-400 py-2 text-center">No accounts registered yet. Create an account below to begin.</p>
+                </div>
+            </div>
+
+            <!-- Bottom Inscription Prompt -->
+            <div class="pt-3 border-t border-slate-100 text-center text-xs text-slate-600">
+                <div id="prompt-to-signup">
+                    Don't have an account?
+                    <button type="button" onclick="setAuthMode('signup')" class="font-bold text-onyx-forest hover:underline ml-1">Sign Up</button>
+                </div>
+                <div id="prompt-to-signin" class="hidden">
+                    Already have an account?
+                    <button type="button" onclick="setAuthMode('signin')" class="font-bold text-onyx-forest hover:underline ml-1">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 2: MANDATED 4-CARD DARK HUB LAUNCHPAD                            -->
+    <!-- ===================================================================== -->
+    <div id="screen-hub" class="hidden min-h-screen bg-onyx-hubBg text-white flex flex-col justify-between p-4 sm:p-6">
+        <div class="max-w-2xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 bg-onyx-hubCard border border-neutral-800 rounded-xl px-4 py-2.5 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="font-semibold text-white" id="hub-user-name">Guest</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/70 font-medium" id="hub-user-role">Unauthenticated</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="openFieldAppSimulator()" class="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Android Field App
+                </button>
+                <span class="text-neutral-600">|</span>
+                <button type="button" onclick="switchScreen('login')" class="text-neutral-400 hover:text-white transition">Logout / Switch Account</button>
+            </div>
+        </div>
+
+        <div class="max-w-xl w-full mx-auto my-auto py-6 space-y-5">
+            <div class="bg-onyx-hubCard border border-neutral-800 rounded-2xl p-6 sm:p-8 text-center shadow-2xl">
+                <img src="OSLIF-P LOGOS/OSLIF-P_App_Icon_192px.png" alt="OSLIF-P" class="w-16 h-16 mx-auto mb-3 rounded-2xl shadow-lg object-contain bg-white">
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">OSLIF-P</h1>
+                <p class="text-xs sm:text-sm font-bold text-neutral-200 tracking-wide uppercase mt-2 leading-snug">
+                    ONYX SAVANNA LIVELIHOOD INTEGRATED<br>FARMING PROJECT
+                </p>
+                <p class="text-xs text-neutral-400 mt-1">Smart Farming, Prosperous Farmers</p>
+                <p class="text-xs text-neutral-500 mt-1">Central agricultural management platform</p>
+            </div>
+
+            <div class="flex justify-center">
+                <div class="w-8 h-8 rounded-full bg-onyx-hubCard border border-neutral-800 flex items-center justify-center text-neutral-400 text-sm">
+                    <i class="fa-solid fa-arrow-down"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button type="button" onclick="setHubProgramme('OSS-P')" id="hub-card-OSS-P" class="hub-selected bg-onyx-hubCard hover:bg-[#252525] border-2 border-onyx-hubBorder rounded-2xl p-6 text-center flex flex-col items-center justify-center transition relative">
+                    <span id="hub-check-OSS-P" class="absolute top-3 right-3 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-700">Active</span>
+                    <i class="fa-solid fa-sprout text-2xl text-emerald-400 mb-3"></i>
+                    <h2 class="text-lg font-extrabold text-white">OSS-P</h2>
+                    <p class="text-xs text-neutral-400 mt-1">Sesame production</p>
+                    <p class="text-[11px] font-mono text-emerald-400/90 mt-3">236 Groups • 1,652 Farmers • 4,956 ac</p>
+                </button>
+
+                <button type="button" onclick="setHubProgramme('Soybean Programme')" id="hub-card-Soybean" class="bg-onyx-hubCard hover:bg-[#252525] border border-neutral-800 rounded-2xl p-6 text-center flex flex-col items-center justify-center transition relative">
+                    <span id="hub-check-Soybean" class="hidden absolute top-3 right-3 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-950 text-amber-400 border border-amber-700">Active</span>
+                    <i class="fa-solid fa-leaf text-2xl text-neutral-300 mb-3" id="hub-icon-Soybean"></i>
+                    <h2 class="text-lg font-extrabold text-white">Soybean Programme</h2>
+                    <p class="text-xs text-neutral-400 mt-1">Soybean production</p>
+                    <p class="text-[11px] font-mono text-neutral-500 mt-3">20% Expansion Plan • Multi-Crop</p>
+                </button>
+
+                <button type="button" onclick="launchPortalFromHub('farmers')" class="group bg-onyx-hubCard hover:bg-[#252525] border border-neutral-800 hover:border-emerald-600 rounded-2xl p-6 text-center flex flex-col items-center justify-center transition">
+                    <i class="fa-solid fa-users text-2xl text-neutral-200 group-hover:text-emerald-400 mb-3 transition"></i>
+                    <h2 class="text-lg font-extrabold text-white">Farmer Development</h2>
+                    <p class="text-xs text-neutral-400 mt-1">Registration and extension</p>
+                    <span class="mt-3 text-[11px] text-emerald-400 font-semibold group-hover:underline">Open Role Module &rarr;</span>
+                </button>
+
+                <button type="button" onclick="launchPortalFromHub('inputs')" class="group bg-onyx-hubCard hover:bg-[#252525] border border-neutral-800 hover:border-amber-500 rounded-2xl p-6 text-center flex flex-col items-center justify-center transition">
+                    <i class="fa-solid fa-warehouse text-2xl text-neutral-200 group-hover:text-amber-400 mb-3 transition"></i>
+                    <h2 class="text-lg font-extrabold text-white">Agribusiness Operations</h2>
+                    <p class="text-xs text-neutral-400 mt-1">Inputs, harvest and trading</p>
+                    <span class="mt-3 text-[11px] text-amber-400 font-semibold group-hover:underline">Open Role Module &rarr;</span>
+                </button>
+            </div>
+
+            <div class="pt-2">
+                <button type="button" onclick="openFieldAppSimulator()" class="w-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 text-xs font-semibold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2.5 transition">
+                    <i class="fa-solid fa-mobile-screen-button text-emerald-400 text-sm"></i>
+                    <span>Launch Offline-First Android Field App Simulator</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="text-center text-[11px] text-neutral-500">
+            Onyx Commodities Investment Ltd • Tamale, Northern Region, Ghana • Document Ref: ONYX/OSLIF-P/SDR/001
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 3: EXECUTIVE PORTAL (STRICTLY ROLE-SCOPED MODULES)             -->
+    <!-- ===================================================================== -->
+    <div id="screen-portal" class="hidden min-h-screen flex flex-col lg:flex-row bg-onyx-surfaceLight">
+        <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-black/50 z-30 lg:hidden no-print"></div>
+
+        <aside id="portal-sidebar" class="fixed lg:static inset-y-0 left-0 w-64 bg-onyx-forest text-white flex flex-col justify-between z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0 no-print">
+            <div>
+                <div class="p-4 border-b border-emerald-900/80 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="OSLIF-P LOGOS/OSLIF-P_Sidebar_Emblem_512px.png" alt="OSLIF-P" class="w-10 h-10 rounded-lg object-contain bg-white shrink-0 shadow-sm">
+                        <div class="min-w-0">
+                            <div class="font-extrabold text-base tracking-tight leading-none">OSLIF-P</div>
+                            <div class="text-[10px] text-emerald-300/80 mt-0.5 truncate">Onyx Commodities Ltd</div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden text-emerald-300 hover:text-white shrink-0">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <nav id="portal-nav" class="p-3 space-y-1 max-h-[calc(100vh-210px)] overflow-y-auto text-xs font-medium"></nav>
+            </div>
+
+            <div class="p-3 border-t border-emerald-900/80 space-y-3 bg-[#04291E]">
+                <button type="button" onclick="openFieldAppSimulator()" id="sidebar-fieldapp-btn" class="w-full py-2.5 px-3 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/70 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span>Field App (Offline)</span>
+                    <span id="sidebar-queue-badge" class="ml-auto bg-amber-500 text-black font-bold text-[10px] px-1.5 py-0.2 rounded-full">1</span>
+                </button>
+                <div class="flex items-center justify-between px-1">
+                    <div class="truncate pr-2">
+                        <div class="text-xs font-bold text-white truncate" id="sidebar-user-name">Guest</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 truncate" id="sidebar-user-role">UNAUTHENTICATED</div>
+                    </div>
+                    <button type="button" onclick="switchScreen('login')" title="Sign Out" class="text-emerald-300 hover:text-white p-1.5 rounded-lg hover:bg-emerald-900/60 transition">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col min-w-0">
+            <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20 no-print">
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="flex items-center gap-2 text-xs sm:text-sm">
+                        <button type="button" onclick="switchScreen('hub')" class="font-bold text-onyx-forest hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-grid-2 text-xs"></i> OSLIF-P Hub
+                        </button>
+                        <span class="text-slate-300">/</span>
+                        <select id="portal-prog-switcher" onchange="changePortalProgramme(this.value)" class="bg-emerald-50 border border-emerald-200 text-onyx-forest font-bold text-xs rounded-lg px-2.5 py-1 focus:outline-none">
+                            <option value="OSS-P">OSS-P (Sesame)</option>
+                            <option value="Soybean Programme">Soybean Programme</option>
+                        </select>
+                        <span class="text-slate-300 hidden sm:inline">/</span>
+                        <span id="portal-breadcrumb" class="font-semibold text-slate-600 hidden sm:inline">Overview</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="toggleNetworkState()" id="portal-net-pill" class="px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 bg-emerald-50 border-emerald-200 text-emerald-800 transition">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span id="portal-net-text">Online • Auto-Synced</span>
+                    </button>
+                    <button type="button" id="header-register-btn" onclick="openRegisterModal()" class="bg-onyx-forest hover:bg-onyx-forestHover text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-plus"></i> Register Farmer
+                    </button>
+                </div>
+            </header>
+
+            <main id="portal-main-content" class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6"></main>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 4: OFFLINE-FIRST ANDROID FIELD APP SIMULATOR                   -->
+    <!-- ===================================================================== -->
+    <div id="modal-field-app" class="hidden fixed inset-0 bg-black/75 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="w-full max-w-md bg-[#121212] text-white border-4 border-neutral-800 rounded-[2.2rem] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="bg-black px-6 py-2 flex items-center justify-between text-[11px] text-neutral-400">
+                <span class="font-mono font-semibold">09:42 AM • Tamale Rural</span>
+                <div class="flex items-center gap-2">
+                    <span id="android-signal-badge" class="text-amber-400 font-bold"><i class="fa-solid fa-wifi-slash mr-1"></i>NO SIGNAL</span>
+                    <i class="fa-solid fa-battery-three-quarters text-emerald-400"></i>
+                </div>
+            </div>
+
+            <div class="bg-onyx-forest px-4 py-3 flex items-center justify-between border-b border-emerald-900">
+                <div class="flex items-center gap-2 min-w-0">
+                    <img src="OSLIF-P LOGOS/OSLIF-P_App_Icon_48px.png" alt="" class="w-8 h-8 rounded-lg object-contain bg-white shrink-0">
+                    <div class="min-w-0">
+                        <div class="font-extrabold text-sm leading-none">OSLIF-P Field Android</div>
+                        <p class="text-[10px] text-emerald-300 mt-0.5 truncate" id="android-agent-label">Agent</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeFieldAppSimulator()" class="w-8 h-8 rounded-full bg-emerald-950 text-emerald-200 hover:text-white flex items-center justify-center text-xs shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="bg-[#1E1E1E] px-4 py-2.5 border-b border-neutral-800 flex items-center justify-between text-xs">
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="android-online-toggle" onchange="toggleAndroidNetwork()" class="accent-emerald-500 w-4 h-4">
+                    <span class="font-semibold" id="android-net-label">Offline Mode (Auto-Syncs When Online)</span>
+                </label>
+                <button type="button" onclick="syncAndroidToServer()" id="android-sync-btn" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 font-bold text-[11px] hover:bg-amber-500/30 transition">
+                    <i class="fa-solid fa-rotate mr-1"></i>Sync (<span id="android-pending-count">1</span>)
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto dark-scroll space-y-4 flex-1 text-xs">
+                <div class="bg-[#1E1E1E] border border-neutral-800 rounded-2xl p-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-bold text-sm text-white">Offline Farmer & GPS Capture</h3>
+                        <span class="text-[10px] font-mono bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-800" id="android-prog-pill">OSS-P</span>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-neutral-400 mb-1">Woman Farmer Full Name *</label>
+                        <input type="text" id="mob-name" placeholder="e.g., Salamatu Fuseini" class="w-full bg-[#121212] border border-neutral-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-neutral-400 mb-1">Community (Select or Type) *</label>
+                        <input type="text" id="mob-comm" list="mob-comm-datalist" required placeholder="Select or type community..." class="w-full bg-[#121212] border border-neutral-700 rounded-xl px-2.5 py-2 text-white focus:outline-none focus:border-emerald-500">
+                        <datalist id="mob-comm-datalist">
+                            <option value="Savelugu"></option>
+                            <option value="Tolon"></option>
+                            <option value="Zagyuri"></option>
+                            <option value="Kpandai"></option>
+                            <option value="Diare"></option>
+                        </datalist>
+                    </div>
+                    <div class="bg-[#121212] border border-neutral-800 rounded-xl p-3 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-neutral-400 font-semibold">Plot GPS & Polygon</span>
+                            <button type="button" onclick="captureMobileGPS()" class="px-2.5 py-1 rounded-lg bg-emerald-900/70 border border-emerald-600 text-emerald-300 font-semibold text-[11px]">
+                                <i class="fa-solid fa-location-crosshairs mr-1"></i>Pin GPS
+                            </button>
+                        </div>
+                        <div id="mob-gps-readout" class="font-mono text-[11px] text-emerald-400">9.6241° N, 0.8253° W (3.0 ac • ±1.6m)</div>
+                        <div class="pt-1 border-t border-neutral-800">
+                            <label class="block text-[10px] font-semibold text-amber-400/90 mb-1">External GPS App Fallback (copy & paste)</label>
+                            <input type="text" id="mob-gps-external" placeholder="e.g., 9.4075° N, 0.8532° W" class="w-full bg-[#1a1a1a] border border-neutral-700 text-neutral-200 text-[11px] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500 placeholder:text-neutral-500">
+                        </div>
+                    </div>
+                    <label class="flex items-start gap-2 text-[11px] text-neutral-300">
+                        <input type="checkbox" id="mob-consent" checked class="mt-0.5 accent-emerald-500">
+                        <span>Act 843 Informed Consent explained & signed by farmer.</span>
+                    </label>
+                    <button type="button" onclick="saveOfflineMobileRecord()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl transition">
+                        <i class="fa-solid fa-lock mr-1"></i> Save & Lock Locally
+                    </button>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Local Encrypted Device Cache</h4>
+                    <div id="android-local-list" class="space-y-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- REGISTER FARMER MODAL (NO GROUP FIELD; CAMERA SNAP + UPLOAD)          -->
+    <!-- ===================================================================== -->
+    <div id="modal-register" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900">Form 01: Register Farmer</h3>
+                    <p class="text-xs text-slate-500">Capture farmer details, photo, and Ghana Data Protection Act (Act 843) consent</p>
+                </div>
+                <button type="button" onclick="closeRegisterModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="submitPortalFarmer(event)" class="space-y-3.5 text-xs">
+                <div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-3.5 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-semibold text-slate-700">Farmer / Form Photo</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btn-open-camera" onclick="startCameraCapture()" class="px-3 py-1.5 rounded-lg bg-onyx-forest hover:bg-onyx-forestHover text-white font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-camera"></i> Open Camera
+                            </button>
+                            <button type="button" id="btn-snap-photo" onclick="snapCameraPhoto()" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-dot"></i> Take Picture
+                            </button>
+                            <button type="button" id="btn-stop-camera" onclick="stopCameraCapture()" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 font-semibold">
+                                Stop
+                            </button>
+                        </div>
+                    </div>
+
+                    <video id="reg-camera-video" autoplay playsinline class="hidden w-full max-h-56 rounded-xl bg-black object-cover"></video>
+                    <canvas id="reg-camera-canvas" class="hidden"></canvas>
+
+                    <div class="pt-1">
+                        <label class="block text-[11px] text-slate-500 mb-1">Or upload an existing photo / scanned form:</label>
+                        <input type="file" id="reg-modal-photo" accept="image/*" capture="environment" onchange="previewRegPhoto(event)" class="w-full text-xs text-slate-700">
+                    </div>
+
+                    <div id="reg-photo-name" class="text-[11px] text-emerald-700 font-medium"></div>
+                    <img id="reg-photo-preview" alt="Captured farmer or form preview" class="hidden max-h-40 rounded-lg border border-slate-200 object-contain bg-white">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Full Name *</label>
+                        <input type="text" id="reg-modal-name" required placeholder="e.g., Zuwera Alhassan" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Contact / Phone *</label>
+                        <input type="text" id="reg-modal-phone" required placeholder="e.g., 024 XXX XXXX" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Form of Identification *</label>
+                        <select id="reg-modal-id-type" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                            <option value="Ghana Card">Ghana Card</option>
+                            <option value="Voter's ID">Voter's ID</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Ghana Card / Voter's ID No. *</label>
+                        <input type="text" id="reg-modal-id-no" required placeholder="e.g., GHA-714842039-0" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Community (Select or Type) *</label>
+                        <input type="text" id="reg-modal-comm" list="reg-comm-suggestions" required placeholder="Select or type community..." class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                        <datalist id="reg-comm-suggestions">
+                            <option value="Diare"></option>
+                            <option value="Savelugu"></option>
+                            <option value="Tolon"></option>
+                            <option value="Zagyuri"></option>
+                            <option value="Kpandai"></option>
+                        </datalist>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">District *</label>
+                        <input type="text" id="reg-modal-dist" list="reg-district-suggestions" required placeholder="e.g., Savelugu Municipal" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                        <datalist id="reg-district-suggestions">
+                            <option value="Tamale Metro"></option>
+                            <option value="Savelugu Municipal"></option>
+                            <option value="Tolon District"></option>
+                            <option value="Kpandai District"></option>
+                            <option value="Yendi Municipal"></option>
+                            <option value="Gushegu Municipal"></option>
+                            <option value="Karaga District"></option>
+                        </datalist>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block font-semibold text-slate-700 mb-1">Declared Acreage *</label>
+                        <input type="number" id="reg-modal-acres" step="0.1" value="3.0" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                    <label class="flex items-start gap-2.5 cursor-pointer">
+                        <input type="checkbox" id="reg-modal-consent" required class="mt-0.5 accent-onyx-forest">
+                        <span class="text-slate-700 leading-relaxed"><strong>Ghana Data Protection Act (Act 843) Consent:</strong> Farmer consented to personal data collection and processing. Record locks automatically on submission.</span>
+                    </label>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeRegisterModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-onyx-forest hover:bg-onyx-forestHover text-white font-semibold">Submit & Lock Farmer Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast-box" class="fixed bottom-5 right-5 max-w-sm bg-slate-900 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-2xl z-50 flex items-start gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-3 no-print">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+        <div class="text-xs">
+            <div id="toast-title" class="font-bold">Notification</div>
+            <div id="toast-msg" class="text-slate-300 mt-0.5"></div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'OSLIFP_SAVED_STATE_V1';
+
+        const ROLE_TEMPLATES = [
+            {
+                role: 'Onyx System Administrator',
+                modules: ['overview', 'farmers', 'groups', 'mapping', 'fieldops', 'inputs', 'financing', 'harvest', 'commercial', 'complaints', 'reports', 'audit'],
+                canVerify: true,
+                canRegister: true,
+                canUseFieldApp: true
+            },
+            {
+                role: 'Onyx Management',
+                modules: ['overview', 'financing', 'commercial', 'reports', 'audit'],
+                canVerify: false,
+                canRegister: false,
+                canUseFieldApp: false
+            },
+            {
+                role: 'Project Coordinator',
+                modules: ['overview', 'farmers', 'groups', 'mapping', 'fieldops', 'inputs', 'financing', 'harvest', 'complaints', 'reports', 'audit'],
+                canVerify: true,
+                canRegister: true,
+                canUseFieldApp: false
+            },
+            {
+                role: 'Field Officer',
+                modules: ['overview', 'mapping', 'fieldops', 'harvest'],
+                canVerify: true,
+                canRegister: false,
+                canUseFieldApp: true
+            },
+            {
+                role: 'Community Farmer Coordinator (CFC)',
+                modules: ['overview', 'farmers', 'groups', 'fieldops'],
+                canVerify: false,
+                canRegister: true,
+                canUseFieldApp: true
+            },
+            {
+                role: 'Finance and Aggregation',
+                modules: ['overview', 'inputs', 'financing', 'harvest', 'commercial', 'reports'],
+                canVerify: false,
+                canRegister: false,
+                canUseFieldApp: false
+            }
+        ];
+
+        const ALL_MODULES = [
+            { id: 'overview', label: 'Overview', icon: 'fa-table-cells-large' },
+            { id: 'farmers', label: 'Farmers', icon: 'fa-users' },
+            { id: 'groups', label: 'Farmer Groups', icon: 'fa-layer-group' },
+            { id: 'mapping', label: 'Farm Mapping', icon: 'fa-location-dot' },
+            { id: 'fieldops', label: 'Field Operations', icon: 'fa-clipboard-check' },
+            { id: 'inputs', label: 'Input Inventory', icon: 'fa-cube' },
+            { id: 'financing', label: 'Financing', icon: 'fa-landmark' },
+            { id: 'harvest', label: 'Harvest & Lots', icon: 'fa-scale-balanced' },
+            { id: 'commercial', label: 'Commercial', icon: 'fa-briefcase' },
+            { id: 'complaints', label: 'Complaints', icon: 'fa-circle-exclamation' },
+            { id: 'reports', label: 'Reports', icon: 'fa-chart-column' },
+            { id: 'audit', label: 'Admin & Audit', icon: 'fa-shield-halved' }
+        ];
+
+        const defaultState = {
+            registeredAccounts: [],
+            currentUser: null,
+            activeProgramme: 'OSS-P',
+            activeModule: 'overview',
+            isOnline: navigator.onLine,
+            androidOnline: navigator.onLine,
+            deviceRevoked: false,
+            capturedPhotoDataUrl: null,
+            cameraStream: null,
+            onyxCapital: 120000,
+            intakeKg: 640,
+            offtakeKg: 450,
+            farmers: [
+                { id: 'OSSP-SAV-0001', prog: 'OSS-P', name: 'Amina Issahaku', phone: '0244112233', idType: 'Ghana Card', idNo: 'GHA-714842039-0', comm: 'Diare, Savelugu', group: 'GRP-SAV-01', declared: 3.0, verified: 2.8, coverageAcres: 2.8, gps: '9.6214° N, 0.8291° W', status: 'Verified', consent: true, locked: true, submittedBy: 'Community Farmer Coordinator (CFC)' },
+                { id: 'OSSP-SAV-0002', prog: 'OSS-P', name: 'Rahinatu Zakaria', phone: '0205566778', idType: "Voter's ID", idNo: 'VTR-88492011', comm: 'Diare, Savelugu', group: 'GRP-SAV-01', declared: 3.0, verified: 3.0, coverageAcres: 3.0, gps: '9.6229° N, 0.8274° W', status: 'Verified', consent: true, locked: true, submittedBy: 'Community Farmer Coordinator (CFC)' },
+                { id: 'OSSP-SAV-0003', prog: 'OSS-P', name: 'Fati Seidu', phone: '0543322110', idType: 'Ghana Card', idNo: 'GHA-719002114-5', comm: 'Diare, Savelugu', group: null, declared: 3.0, verified: 3.0, coverageAcres: 3.0, gps: '9.6248° N, 0.8260° W', status: 'Verified', consent: true, locked: true, submittedBy: 'Community Farmer Coordinator (CFC)' },
+                { id: 'OSSP-TOL-0004', prog: 'OSS-P', name: 'Mohammed Salifu', phone: '0249900112', idType: 'Ghana Card', idNo: 'GHA-722331908-2', comm: 'Kpendua, Tolon', group: null, declared: 3.0, verified: 0.0, coverageAcres: 3.0, gps: '9.4312° N, 1.0645° W', status: 'Pending Verification', consent: true, locked: true, submittedBy: 'Community Farmer Coordinator (CFC)' },
+                { id: 'SOYP-KPD-0001', prog: 'Soybean Programme', name: 'Safia Sulemana', phone: '0507788991', idType: 'Ghana Card', idNo: 'GHA-701992831-7', comm: 'Kpandai Central', group: 'GRP-KPD-01', declared: 3.0, verified: 3.0, coverageAcres: 3.0, gps: '8.4688° N, 0.0112° W', status: 'Verified', consent: true, locked: true, submittedBy: 'Community Farmer Coordinator (CFC)' }
+            ],
+            groups: [
+                { code: 'GRP-SAV-01', prog: 'OSS-P', name: 'Tiyumba Women Group', community: 'Diare, Savelugu', km: 14.5, members: 2, target: 7, cumulativeHarvestKg: 640 },
+                { code: 'GRP-TOL-02', prog: 'OSS-P', name: 'Suglo N-yini Group', community: 'Kpendua, Tolon', km: 22.0, members: 0, target: 7, cumulativeHarvestKg: 0 },
+                { code: 'GRP-KPD-01', prog: 'Soybean Programme', name: 'Kpandai Unity Women', community: 'Kpandai Central', km: 18.2, members: 1, target: 7, cumulativeHarvestKg: 0 }
+            ],
+            fieldLogs: [
+                { farmerId: 'OSSP-SAV-0001', activity: 'Tractor Service & Weedicides', serviceCost: 350, mileage: 24, visitBill: 80, locked: true }
+            ],
+            inventory: [
+                { item: 'Certified Seed', stock: 1200, unit: 'kg' },
+                { item: 'Weedicides', stock: 340, unit: 'L' },
+                { item: 'Tractor Service', stock: 180, unit: 'acres' }
+            ],
+            ledger: [
+                { farmerId: 'OSSP-SAV-0001', type: 'Debit', amount: 430, note: 'Tractor & weedicide service', locked: true },
+                { farmerId: 'OSSP-SAV-0001', type: 'Credit', amount: 300, note: 'Harvest credit', locked: true }
+            ],
+            commercials: [
+                { groupCode: 'GRP-SAV-01', kg: 450, pricePerKg: 15.0, total: 6750 }
+            ],
+            harvests: [
+                { receipt: 'RCP-2026-014', prog: 'OSS-P', farmerId: 'OSSP-SAV-0001', farmerName: 'Amina Issahaku', lot: 'LOT-SAV-2026-01', gross: 345, tare: 5, net: 340, locked: true },
+                { receipt: 'RCP-2026-015', prog: 'OSS-P', farmerId: 'OSSP-SAV-0002', farmerName: 'Rahinatu Zakaria', lot: 'LOT-SAV-2026-01', gross: 305, tare: 5, net: 300, locked: true }
+            ],
+            localOfflineQueue: [
+                { tempId: 'LOC-991', prog: 'OSS-P', name: 'Mariama Alhassan', comm: 'Zagyuri', gps: '9.4510° N, 0.8412° W (3.0 ac)', state: 'Saved Locally' }
+            ],
+            complaints: [
+                { id: 'CMP-2026-101', farmerId: 'OSSP-SAV-0003', category: 'Acreage Discrepancy', community: 'Diare', owner: 'Project Coordinator', desc: 'Declared 3.0 ac but neighbour claims boundary overlap.', status: 'Under Review', loggedBy: 'Community Farmer Coordinator (CFC)' }
+            ],
+            auditLogs: [
+                { time: '2026-12-02 08:12:04', actor: 'System', event: 'SYSTEM_INIT', ref: 'OSLIF-P', detail: 'System initialized with persistent local storage and auto-sync.' }
+            ]
+        };
+
+        function loadPersistedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(defaultState);
+                const parsed = JSON.parse(raw);
+                return {
+                    ...structuredClone(defaultState),
+                    ...parsed,
+                    currentUser: null,
+                    cameraStream: null,
+                    capturedPhotoDataUrl: null
+                };
+            } catch (err) {
+                return structuredClone(defaultState);
+            }
+        }
+
+        const appState = loadPersistedState();
+
+        function savePersistedState() {
+            try {
+                const toSave = {
+                    registeredAccounts: appState.registeredAccounts,
+                    activeProgramme: appState.activeProgramme,
+                    onyxCapital: appState.onyxCapital,
+                    intakeKg: appState.intakeKg,
+                    offtakeKg: appState.offtakeKg,
+                    farmers: appState.farmers,
+                    groups: appState.groups,
+                    fieldLogs: appState.fieldLogs,
+                    inventory: appState.inventory,
+                    ledger: appState.ledger,
+                    commercials: appState.commercials,
+                    harvests: appState.harvests,
+                    localOfflineQueue: appState.localOfflineQueue,
+                    complaints: appState.complaints,
+                    auditLogs: appState.auditLogs,
+                    deviceRevoked: appState.deviceRevoked
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+            } catch (err) {
+                // Ignore storage quota errors
+            }
+        }
+
+        let toastTimeout;
+        function showToast(title, msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = msg;
+            icon.className = 'fa-solid mt-0.5 ' + (type === 'error' ? 'fa-circle-exclamation text-red-400' : type === 'warn' ? 'fa-triangle-exclamation text-amber-400' : 'fa-circle-check text-emerald-400');
+            box.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => box.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3'), 3600);
+        }
+
+        function setAuthMode(mode) {
+            document.getElementById('form-signin').classList.toggle('hidden', mode !== 'signin');
+            document.getElementById('form-signup').classList.toggle('hidden', mode !== 'signup');
+            document.getElementById('form-recover').classList.toggle('hidden', mode !== 'recover');
+            const showSignUpPrompt = mode === 'signin' || mode === 'recover';
+            document.getElementById('prompt-to-signup').classList.toggle('hidden', !showSignUpPrompt);
+            document.getElementById('prompt-to-signin').classList.toggle('hidden', showSignUpPrompt);
+        }
+
+        function isStrongPassword(pw) {
+            const hasUpper = /[A-Z]/.test(pw);
+            const hasNumber = /[0-9]/.test(pw);
+            const hasSymbol = /[^A-Za-z0-9]/.test(pw);
+            return pw.length >= 8 && hasUpper && hasNumber && hasSymbol;
+        }
+
+        function renderRegisteredAccountsList() {
+            const list = document.getElementById('registered-accounts-list');
+            const counter = document.getElementById('registered-accounts-count');
+            counter.innerText = `${appState.registeredAccounts.length} created`;
+            if (appState.registeredAccounts.length === 0) {
+                list.innerHTML = `<p class="text-[11px] text-slate-400 py-2 text-center">No accounts registered yet. Create an account below to begin.</p>`;
+                return;
+            }
+            list.innerHTML = appState.registeredAccounts.map(acc => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50">
+                    <div class="min-w-0">
+                        <div class="font-bold text-slate-800 truncate">${acc.name}</div>
+                        <div class="text-[11px] text-slate-500 truncate">${acc.email}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-onyx-forest border border-emerald-200 text-[10px] font-bold">${acc.role}</span>
+                        <button type="button" onclick="deleteUserAccount('${acc.email}')" title="Delete User" class="px-2 py-1 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-[10px] font-bold transition">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteUserAccount(email) {
+            if (appState.currentUser && appState.currentUser.email === email) {
+                showToast('Active Session', 'Cannot delete the currently signed-in account.', 'warn');
+                return;
+            }
+            const idx = appState.registeredAccounts.findIndex(a => a.email === email);
+            if (idx < 0) return;
+            const removed = appState.registeredAccounts[idx];
+            appState.registeredAccounts.splice(idx, 1);
+            renderRegisteredAccountsList();
+            logAudit('USER_DELETED', email, `Deleted registered user ${removed.name} (${removed.role}).`);
+            savePersistedState();
+            showToast('User Deleted', `${removed.name} (${email}) has been removed.`);
+        }
+
+        function handlePasswordRecovery(e) {
+            e.preventDefault();
+            const email = document.getElementById('recover-email').value.trim().toLowerCase();
+            const newPw = document.getElementById('recover-new-password').value;
+            const confirmPw = document.getElementById('recover-confirm-password').value;
+
+            const account = appState.registeredAccounts.find(a => a.email === email);
+            if (!account) {
+                showToast('Account Not Found', 'No registered account matches that email.', 'error');
+                return;
+            }
+            if (!isStrongPassword(newPw)) {
+                showToast('Weak Password', 'Must be 8+ chars with a capital letter, a number, and a symbol.', 'error');
+                return;
+            }
+            if (newPw !== confirmPw) {
+                showToast('Password Mismatch', 'New Password and Confirm Password do not match.', 'error');
+                return;
+            }
+
+            account.password = newPw;
+            logAudit('PASSWORD_RECOVERED', email, `Password reset for ${account.name}.`);
+            savePersistedState();
+            e.target.reset();
+            setAuthMode('signin');
+            document.getElementById('login-email').value = email;
+            showToast('Password Updated', `Password recovered for ${email}. Sign in with your new password.`);
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim().toLowerCase();
+            const roleInputVal = document.getElementById('signup-role').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+
+            const tpl = ROLE_TEMPLATES.find(t => t.role.toLowerCase() === roleInputVal.toLowerCase());
+            if (!tpl) {
+                showToast('Invalid Role', 'Choose one of the 6 allowed OSLIF-P roles.', 'error');
+                return;
+            }
+
+            if (!isStrongPassword(password)) {
+                showToast('Weak Password', 'Password must be 8+ chars and include a capital letter, a number, and a symbol.', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('Password Mismatch', 'Password and Confirm Password do not match.', 'error');
+                return;
+            }
+
+            if (appState.registeredAccounts.some(a => a.email === email)) {
+                showToast('Email Exists', 'An account with that email is already registered. Sign in instead.', 'warn');
+                setAuthMode('signin');
+                document.getElementById('login-email').value = email;
+                return;
+            }
+
+            const account = {
+                role: tpl.role,
+                name,
+                email,
+                password,
+                modules: [...tpl.modules],
+                canVerify: tpl.canVerify,
+                canRegister: tpl.canRegister,
+                canUseFieldApp: tpl.canUseFieldApp
+            };
+
+            appState.registeredAccounts.push(account);
+            renderRegisteredAccountsList();
+            logAudit('ACCOUNT_REGISTERED', email, `Registered account for ${name} as ${account.role}.`);
+            savePersistedState();
+            e.target.reset();
+            setAuthMode('signin');
+            document.getElementById('login-email').value = email;
+            showToast('Account Registered', `${name} is saved and registered. Enter password to Sign In.`);
+        }
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const matched = appState.registeredAccounts.find(a => a.email === email && a.password === password);
+
+            if (!matched) {
+                showToast('Sign In Denied', 'Account not found or password incorrect. Sign Up below first.', 'error');
+                return;
+            }
+
+            appState.currentUser = matched;
+            appState.activeModule = 'overview';
+            updateUserUI();
+            switchScreen('hub');
+            logAudit('USER_SIGNED_IN', matched.email, `Signed in as ${matched.name} (${matched.role}).`);
+            savePersistedState();
+            if (navigator.onLine) {
+                autoSyncAllPending(true);
+            }
+            showToast('Signed In', `${matched.name} (${matched.role})`);
+        }
+
+        function updateUserUI() {
+            const u = appState.currentUser || { name: 'Guest', role: 'Unauthenticated', canRegister: false, canUseFieldApp: false };
+            document.getElementById('hub-user-name').innerText = u.name;
+            document.getElementById('hub-user-role').innerText = u.role;
+            document.getElementById('sidebar-user-name').innerText = u.name;
+            document.getElementById('sidebar-user-role').innerText = u.role.toUpperCase();
+            document.getElementById('android-agent-label').innerText = `Agent: ${u.name} (${u.role})`;
+            document.getElementById('header-register-btn').classList.toggle('hidden', !u.canRegister);
+            document.getElementById('sidebar-fieldapp-btn').classList.toggle('hidden', !u.canUseFieldApp);
+        }
+
+        function switchScreen(screenName) {
+            if (screenName !== 'login' && !appState.currentUser) {
+                showToast('Sign In Required', 'Please register and sign in first.', 'warn');
+                return;
+            }
+            if (screenName === 'login') {
+                appState.currentUser = null;
+                updateUserUI();
+            }
+            ['login', 'hub', 'portal'].forEach(s => document.getElementById(`screen-${s}`).classList.add('hidden'));
+            document.getElementById(`screen-${screenName}`).classList.remove('hidden');
+            if (screenName === 'portal') {
+                if (!appState.currentUser.modules.includes(appState.activeModule)) {
+                    appState.activeModule = 'overview';
+                }
+                document.getElementById('portal-prog-switcher').value = appState.activeProgramme;
+                renderSidebarNav();
+                renderActiveModule();
+            }
+        }
+
+        function setHubProgramme(prog) {
+            appState.activeProgramme = prog;
+            appState.activeModule = 'overview';
+            savePersistedState();
+            switchScreen('portal');
+        }
+
+        function launchPortalFromHub(targetModule) {
+            if (!appState.currentUser) return;
+            appState.activeModule = appState.currentUser.modules.includes(targetModule) ? targetModule : 'overview';
+            switchScreen('portal');
+        }
+
+        function toggleMobileSidebar() {
+            document.getElementById('portal-sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+        }
+
+        function renderSidebarNav() {
+            const nav = document.getElementById('portal-nav');
+            nav.innerHTML = '';
+            const allowed = ALL_MODULES.filter(m => appState.currentUser.modules.includes(m.id));
+            allowed.forEach(m => {
+                const active = appState.activeModule === m.id;
+                nav.innerHTML += `
+                    <button type="button" onclick="selectPortalModule('${m.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition ${active ? 'bg-onyx-forestHover text-white font-bold shadow-xs border border-emerald-700/50' : 'text-emerald-100/75 hover:bg-emerald-950/60 hover:text-white'}">
+                        <i class="fa-solid ${m.icon} w-4 text-center ${active ? 'text-emerald-400' : 'text-emerald-400/70'}"></i>
+                        <span>${m.label}</span>
+                    </button>
+                `;
+            });
+        }
+
+        function selectPortalModule(modId) {
+            if (!appState.currentUser.modules.includes(modId)) return;
+            appState.activeModule = modId;
+            const modObj = ALL_MODULES.find(m => m.id === modId);
+            document.getElementById('portal-breadcrumb').innerText = modObj ? modObj.label : 'Overview';
+            renderSidebarNav();
+            renderActiveModule();
+            if (window.innerWidth < 1024) {
+                document.getElementById('portal-sidebar').classList.add('-translate-x-full');
+                document.getElementById('sidebar-backdrop').classList.add('hidden');
+            }
+        }
+
+        function changePortalProgramme(val) {
+            appState.activeProgramme = val;
+            savePersistedState();
+            renderActiveModule();
+        }
+
+        function updateNetworkBadges() {
+            const onlineNow = appState.isOnline && navigator.onLine;
+            const pill = document.getElementById('portal-net-pill');
+            const text = document.getElementById('portal-net-text');
+            if (pill && text) {
+                if (onlineNow) {
+                    pill.className = 'px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 bg-emerald-50 border-emerald-200 text-emerald-800 transition';
+                    text.innerText = 'Online • Auto-Synced';
+                } else {
+                    pill.className = 'px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 bg-amber-50 border-amber-200 text-amber-800 transition';
+                    text.innerText = 'Offline • Queued';
+                }
+            }
+            const sigBadge = document.getElementById('android-signal-badge');
+            const toggleEl = document.getElementById('android-online-toggle');
+            if (sigBadge) {
+                sigBadge.innerHTML = appState.androidOnline ? '<i class="fa-solid fa-wifi mr-1"></i>4G ONLINE' : '<i class="fa-solid fa-wifi-slash mr-1"></i>NO SIGNAL';
+                sigBadge.className = appState.androidOnline ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold';
+            }
+            if (toggleEl) toggleEl.checked = appState.androidOnline;
+        }
+
+        function autoSyncAllPending(silentIfNone = false) {
+            const pendingItems = appState.localOfflineQueue.filter(i => i.state !== 'Synced');
+            if (pendingItems.length === 0) {
+                if (!silentIfNone) showToast('Auto-Synced', 'All offline records are already synced.');
+                renderAndroidLocalList();
+                return;
+            }
+            const submitterName = appState.currentUser ? appState.currentUser.name : 'Auto-Sync';
+            pendingItems.forEach(item => {
+                item.state = 'Synced';
+                appState.farmers.unshift({
+                    id: `OSSP-F-${String(appState.farmers.length + 1).padStart(4, '0')}`,
+                    prog: item.prog,
+                    name: item.name,
+                    phone: 'N/A',
+                    idType: 'Ghana Card',
+                    idNo: 'Synced Online',
+                    comm: item.comm,
+                    group: null,
+                    declared: 3.0,
+                    verified: 0,
+                    coverageAcres: 3.0,
+                    gps: item.gps,
+                    status: 'Pending Verification',
+                    consent: true,
+                    locked: true,
+                    submittedBy: submitterName
+                });
+            });
+            logAudit('AUTO_SYNC_COMPLETE', 'OFFLINE_QUEUE', `Automatically synced ${pendingItems.length} offline record(s) upon internet connection.`);
+            savePersistedState();
+            renderAndroidLocalList();
+            if (appState.currentUser) renderActiveModule();
+            showToast('Auto-Synced', `${pendingItems.length} offline record(s) synced automatically.`);
+        }
+
+        function toggleNetworkState() {
+            appState.isOnline = !appState.isOnline;
+            if (appState.isOnline) {
+                appState.androidOnline = true;
+                updateNetworkBadges();
+                autoSyncAllPending();
+            } else {
+                updateNetworkBadges();
+                showToast('Offline Mode', 'Changes save locally and auto-sync when internet connects.', 'warn');
+            }
+        }
+
+        window.addEventListener('online', () => {
+            appState.isOnline = true;
+            appState.androidOnline = true;
+            updateNetworkBadges();
+            autoSyncAllPending();
+        });
+
+        window.addEventListener('offline', () => {
+            appState.isOnline = false;
+            appState.androidOnline = false;
+            updateNetworkBadges();
+        });
+
+        function logAudit(event, ref, detail) {
+            const now = new Date().toISOString().replace('T', ' ').substring(0, 19);
+            const actor = appState.currentUser ? `${appState.currentUser.name} (${appState.currentUser.role})` : 'Account Portal';
+            appState.auditLogs.unshift({ time: now, actor, event, ref, detail });
+        }
+
+        function syncGroupMemberCounts() {
+            appState.groups.forEach(g => {
+                g.members = appState.farmers.filter(f => f.status === 'Verified' && f.group === g.code).length;
+            });
+        }
+
+        function handleVerificationAction(farmerId, decision) {
+            if (!appState.currentUser.canVerify) {
+                showToast('Role Limit', 'Your role cannot verify or reject submissions.', 'error');
+                return;
+            }
+            const farmer = appState.farmers.find(f => f.id === farmerId);
+            if (!farmer) return;
+            if (decision === 'Verify') {
+                farmer.status = 'Verified';
+                if (farmer.verified === 0) farmer.verified = farmer.declared;
+                farmer.locked = true;
+                syncGroupMemberCounts();
+                logAudit('FARMER_VERIFIED', farmer.id, `Verified by ${appState.currentUser.name}; ready to add to a group.`);
+                savePersistedState();
+                showToast('Farmer Verified', `${farmer.name} is verified and can now be added to a group.`);
+            } else {
+                farmer.status = 'Rejected';
+                farmer.group = null;
+                farmer.locked = true;
+                syncGroupMemberCounts();
+                logAudit('FARMER_REJECTED', farmer.id, `Rejected by ${appState.currentUser.name}.`);
+                savePersistedState();
+                showToast('Record Rejected', `${farmer.name} marked Rejected.`, 'warn');
+            }
+            renderActiveModule();
+        }
+
+        function assignVerifiedFarmerToGroup(farmerId, groupCode) {
+            const farmer = appState.farmers.find(f => f.id === farmerId);
+            if (!farmer) return;
+            if (farmer.status !== 'Verified') {
+                showToast('Verification Required', `${farmer.name} must be verified before being added to a group.`, 'warn');
+                renderActiveModule();
+                return;
+            }
+            if (!groupCode) return;
+            const currentInGroup = appState.farmers.filter(f => f.status === 'Verified' && f.group === groupCode && f.id !== farmerId).length;
+            if (currentInGroup >= 7) {
+                showToast('Group Full', `${groupCode} already has 7 verified members.`, 'warn');
+                renderActiveModule();
+                return;
+            }
+            farmer.group = groupCode;
+            syncGroupMemberCounts();
+            savePersistedState();
+            logAudit('GROUP_MEMBER_ADDED', farmer.id, `Verified farmer ${farmer.name} added to ${groupCode}.`);
+            savePersistedState();
+            renderActiveModule();
+            showToast('Farmer Added to Group', `${farmer.name} added to ${groupCode}.`);
+        }
+
+        function updateGroupKm(groupCode, kmValue) {
+            const grp = appState.groups.find(g => g.code === groupCode);
+            if (!grp) return;
+            const parsedKm = parseFloat(kmValue);
+            if (isNaN(parsedKm) || parsedKm < 0) return;
+            grp.km = parsedKm;
+            logAudit('GROUP_KM_UPDATED', groupCode, `Updated ${groupCode} distance to ${parsedKm.toFixed(1)} km.`);
+            savePersistedState();
+            renderActiveModule();
+            showToast('Group km Saved', `${groupCode} set to ${parsedKm.toFixed(1)} km.`);
+        }
+
+        function handleInventoryItemInputChange(val) {
+            const matched = appState.inventory.find(i => i.item.toLowerCase() === val.trim().toLowerCase());
+            const unitInput = document.getElementById('inv-item-unit');
+            if (matched && unitInput) {
+                unitInput.value = matched.unit;
+            }
+        }
+
+        function renderActiveModule() {
+            const container = document.getElementById('portal-main-content');
+            const progFarmers = appState.farmers.filter(f => f.prog === appState.activeProgramme);
+            const progGroups = appState.groups.filter(g => g.prog === appState.activeProgramme);
+            const progHarvests = appState.harvests.filter(h => h.prog === appState.activeProgramme);
+            const verifiedCount = progFarmers.filter(f => f.status === 'Verified').length;
+            const incompleteGroups = progGroups.filter(g => g.members < 7).length;
+            const totalDeclared = progFarmers.reduce((s, f) => s + f.declared, 0);
+            const totalVerifiedAc = progFarmers.reduce((s, f) => s + f.verified, 0);
+            const totalHarvestKg = progHarvests.reduce((s, h) => s + h.net, 0);
+
+            if (appState.activeModule === 'overview') {
+                const pendingQueue = progFarmers.filter(f => f.status !== 'Verified' && f.status !== 'Rejected');
+                container.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Programme Overview</h1>
+                            <p class="text-xs text-slate-500 mt-0.5">${appState.activeProgramme} • Role: <strong>${appState.currentUser.role}</strong></p>
+                        </div>
+                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-50 text-onyx-forest border border-emerald-200">🔒 Post-Submit Lock Active</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                            <span class="text-xs font-medium text-slate-500">Active Farmers</span>
+                            <div class="text-3xl font-extrabold text-slate-900 mt-2">${progFarmers.length}</div>
+                            <p class="text-xs font-semibold text-emerald-700 mt-2">${verifiedCount} verified</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                            <span class="text-xs font-medium text-slate-500">Farmer Groups</span>
+                            <div class="text-3xl font-extrabold text-slate-900 mt-2">${progGroups.length}</div>
+                            <p class="text-xs font-semibold ${incompleteGroups > 0 ? 'text-amber-600' : 'text-emerald-700'} mt-2">${incompleteGroups} incomplete (&lt;7 members)</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                            <span class="text-xs font-medium text-slate-500">Verified Acreage</span>
+                            <div class="text-3xl font-extrabold text-slate-900 mt-2">${totalVerifiedAc.toFixed(1)} ac</div>
+                            <p class="text-xs text-slate-500 mt-2">of ${totalDeclared.toFixed(1)} ac declared</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                            <span class="text-xs font-medium text-slate-500">Harvest Aggregated</span>
+                            <div class="text-3xl font-extrabold text-slate-900 mt-2">${totalHarvestKg} kg</div>
+                            <p class="text-xs text-slate-500 mt-2">Intake ${appState.intakeKg} kg • Offtake ${appState.offtakeKg} kg</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+                        <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
+                            <h2 class="text-sm font-bold text-slate-900">Pending Farmer Verification Queue</h2>
+                            <span class="text-xs text-slate-400">${appState.currentUser.canVerify ? 'Verification enabled for your role' : 'Read-only for your role'}</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
+                                    <tr>
+                                        <th class="px-5 py-3">Farmer ID</th>
+                                        <th class="px-5 py-3">Full Name</th>
+                                        <th class="px-5 py-3">Community</th>
+                                        <th class="px-5 py-3">Status</th>
+                                        <th class="px-5 py-3 text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${pendingQueue.length === 0 ? `<tr><td colspan="5" class="px-5 py-6 text-center text-slate-400">No pending items.</td></tr>` : pendingQueue.map(f => `
+                                        <tr>
+                                            <td class="px-5 py-3.5 font-mono font-bold text-slate-700">${f.id}</td>
+                                            <td class="px-5 py-3.5 font-bold text-slate-900">${f.name}</td>
+                                            <td class="px-5 py-3.5 text-slate-600">${f.comm}</td>
+                                            <td class="px-5 py-3.5 font-semibold text-amber-600">${f.status}</td>
+                                            <td class="px-5 py-3.5 text-right">
+                                                ${appState.currentUser.canVerify ? `
+                                                    <button type="button" onclick="handleVerificationAction('${f.id}', 'Verify')" class="px-3 py-1.5 rounded-lg bg-onyx-forest text-white font-semibold">Verify</button>
+                                                    <button type="button" onclick="handleVerificationAction('${f.id}', 'Reject')" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 font-semibold">Reject</button>
+                                                ` : `<span class="text-slate-400 italic">Restricted</span>`}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else if (appState.activeModule === 'farmers') {
+                container.innerHTML = `
+                    <div class="flex flex-wrap justify-between items-center gap-3">
+                        <div>
+                            <h1 class="text-xl font-extrabold text-slate-900">Master Farmer Registry (Form 01)</h1>
+                            <p class="text-xs text-slate-500">Registered farmers in ${appState.activeProgramme}</p>
+                        </div>
+                        ${appState.currentUser.canRegister ? `<button type="button" onclick="openRegisterModal()" class="bg-onyx-forest text-white text-xs font-semibold px-4 py-2.5 rounded-xl">+ Register Farmer</button>` : ''}
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
+                                <tr>
+                                    <th class="px-5 py-3">Farmer ID</th>
+                                    <th class="px-5 py-3">Full Name & Phone</th>
+                                    <th class="px-5 py-3">ID Type & No.</th>
+                                    <th class="px-5 py-3">Community</th>
+                                    <th class="px-5 py-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${progFarmers.map(f => {
+                                    const isVerified = f.status === 'Verified';
+                                    return `
+                                        <tr>
+                                            <td class="px-5 py-3.5 font-mono font-bold text-onyx-forest">${f.id}</td>
+                                            <td class="px-5 py-3.5 font-bold text-slate-900">${f.name} <span class="font-normal text-slate-500">(${f.phone})</span></td>
+                                            <td class="px-5 py-3.5 font-mono text-slate-700">${f.idType}: ${f.idNo}</td>
+                                            <td class="px-5 py-3.5 text-slate-600">${f.comm}</td>
+                                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isVerified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${f.status} • 🔒</span></td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (appState.activeModule === 'groups') {
+                syncGroupMemberCounts();
+                const allProgGroups = appState.groups.filter(g => g.prog === appState.activeProgramme);
+                const verifiedUnassigned = progFarmers.filter(f => f.status === 'Verified' && !f.group);
+                container.innerHTML = `
+                    <div class="mb-3">
+                        <h1 class="text-lg font-extrabold text-slate-900">7-Member Farmer Groups (Form 02)</h1>
+                        <p class="text-xs text-slate-500">${appState.activeProgramme} • Only Verified farmers can be added to a group</p>
+                    </div>
+
+                    <div class="bg-[#1a1a1a] border border-neutral-700 rounded-xl p-4 sm:p-5 shadow-xl max-w-2xl text-white mb-5">
+                        <h2 class="text-base font-extrabold text-white mb-1">Form 02: Register 7-Member Farmer Group</h2>
+                        <p class="text-[11px] text-emerald-400 mb-3">Select verified farmers and enter group distance in km.</p>
+                        <form onsubmit="handleCreateGroup(event)" class="space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Group Name *</label>
+                                    <input type="text" id="g-name" required class="w-full bg-[#121212] border border-neutral-600 text-white text-xs rounded-lg px-3 py-2">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Community (Select or Type) *</label>
+                                    <input type="text" id="g-comm" list="g-comm-datalist" required placeholder="Select or type community..." class="w-full bg-[#121212] border border-neutral-600 text-white text-xs rounded-lg px-3 py-2">
+                                    <datalist id="g-comm-datalist">
+                                        <option value="Diare"></option>
+                                        <option value="Savelugu"></option>
+                                        <option value="Tolon"></option>
+                                        <option value="Zagyuri"></option>
+                                        <option value="Kpandai"></option>
+                                    </datalist>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-neutral-300 mb-1">District *</label>
+                                    <input type="text" id="g-dist" required class="w-full bg-[#121212] border border-neutral-600 text-white text-xs rounded-lg px-3 py-2">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Group Distance (km) *</label>
+                                    <input type="number" id="g-km" step="0.1" min="0" required placeholder="Type km (e.g., 12.5)" class="w-full bg-[#121212] border border-neutral-600 text-white text-xs rounded-lg px-3 py-2">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Programme *</label>
+                                    <select id="g-prog" class="w-full bg-[#121212] border border-neutral-600 text-white text-xs rounded-lg px-3 py-2">
+                                        <option value="OSS-P" ${appState.activeProgramme === 'OSS-P' ? 'selected' : ''}>OSS-P (Sesame)</option>
+                                        <option value="Soybean Programme" ${appState.activeProgramme === 'Soybean Programme' ? 'selected' : ''}>Soybean Programme</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Dropdown + Typeable Input of Verified Farmers -->
+                            <div class="bg-[#121212] border border-neutral-700 rounded-lg p-3 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-semibold text-neutral-200">Verified Farmers (Max 7 per Group)</span>
+                                    <span class="text-[10px] text-neutral-400">${verifiedUnassigned.length} verified unassigned</span>
+                                </div>
+                                ${verifiedUnassigned.length === 0 ? `
+                                    <p class="text-[11px] text-neutral-400">No unassigned verified farmers available. Verify farmers first before adding them to a group.</p>
+                                ` : `
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[10px] text-neutral-400 mb-1">Choose Verified Farmer (Dropdown)</label>
+                                            <select id="g-verified-dropdown" onchange="toggleVerifiedFarmerCheckbox(this.value)" class="w-full bg-[#1a1a1a] border border-neutral-600 text-white text-xs rounded-lg px-2.5 py-2">
+                                                <option value="">-- Select Verified Farmer --</option>
+                                                ${verifiedUnassigned.map(vf => `<option value="${vf.id}">${vf.name} (${vf.id})</option>`).join('')}
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] text-neutral-400 mb-1">Or Type Verified Farmer Name / ID</label>
+                                            <input type="text" id="g-verified-type" list="verified-farmers-datalist" onchange="matchTypedVerifiedFarmer(this.value)" placeholder="Type name or ID..." class="w-full bg-[#1a1a1a] border border-neutral-600 text-white text-xs rounded-lg px-2.5 py-2">
+                                            <datalist id="verified-farmers-datalist">
+                                                ${verifiedUnassigned.map(vf => `<option value="${vf.name} (${vf.id})"></option>`).join('')}
+                                            </datalist>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-32 overflow-y-auto pt-1">
+                                        ${verifiedUnassigned.map(vf => `
+                                            <label class="flex items-center gap-2 text-xs text-neutral-200 bg-[#1a1a1a] px-2.5 py-1.5 rounded border border-neutral-800 cursor-pointer">
+                                                <input type="checkbox" id="vf-cb-${vf.id}" name="g-verified-members" value="${vf.id}" class="accent-emerald-500">
+                                                <span class="truncate">${vf.name} (${vf.id})</span>
+                                            </label>
+                                        `).join('')}
+                                    </div>
+                                `}
+                            </div>
+
+                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2 rounded-lg">Create Group & Add Selected Verified Farmers</button>
+                        </form>
+                    </div>
+
+                    ${verifiedUnassigned.length > 0 ? `
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-4 text-xs space-y-2">
+                            <div class="font-bold text-onyx-forest">Add Verified Farmers to an Existing Group:</div>
+                            ${verifiedUnassigned.map(vf => `
+                                <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-emerald-100">
+                                    <span><strong>${vf.name}</strong> (${vf.id}) — <span class="text-emerald-700 font-semibold">Verified</span></span>
+                                    <select onchange="assignVerifiedFarmerToGroup('${vf.id}', this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-mono">
+                                        <option value="">-- Add to Group --</option>
+                                        ${allProgGroups.map(g => `<option value="${g.code}">${g.code} (${g.name} — ${g.members}/7)</option>`).join('')}
+                                    </select>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${allProgGroups.map(g => {
+                            const groupMembers = progFarmers.filter(f => f.status === 'Verified' && f.group === g.code);
+                            return `
+                                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-2.5">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-mono text-xs font-bold text-onyx-forest">${g.code}</span>
+                                        <span class="text-xs font-bold text-emerald-700">${g.cumulativeHarvestKg || 0} kg harvest</span>
+                                    </div>
+                                    <h3 class="font-bold text-base text-slate-900">${g.name}</h3>
+                                    <p class="text-xs text-slate-500">${g.community} • ${g.members}/7 verified members</p>
+                                    <div class="flex items-center gap-2 pt-1">
+                                        <label class="text-[11px] font-semibold text-slate-600">km:</label>
+                                        <input type="number" step="0.1" min="0" value="${Number(g.km || 0).toFixed(1)}" onchange="updateGroupKm('${g.code}', this.value)" class="w-24 border border-slate-300 rounded-lg px-2 py-1 text-xs font-mono text-slate-800">
+                                    </div>
+                                    ${groupMembers.length > 0 ? `<div class="pt-1 border-t border-slate-100 text-[11px] text-slate-600">${groupMembers.map(m => m.name).join(', ')}</div>` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else if (appState.activeModule === 'mapping') {
+                const selectedFarmer = progFarmers[0] || { id: '', name: '', declared: 3.0, verified: 0, coverageAcres: 3.0, gps: '' };
+                container.innerHTML = `
+                    <div class="mb-3">
+                        <h1 class="text-lg font-extrabold text-slate-900">Farm Coverage & GPS Verification (Form 03)</h1>
+                        <p class="text-xs text-slate-500">Maps farm coverage acreage + device GPS + external GPS app paste</p>
+                    </div>
+                    <div class="bg-[#1a1a1a] border border-neutral-700 rounded-xl p-4 sm:p-5 shadow-xl max-w-2xl text-white">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Select Farmer ID</label>
+                                <select id="gps-farmer-select" onchange="updateGpsFormFromSelect()" class="w-full bg-[#121212] border border-neutral-600 text-white text-xs rounded-lg px-3 py-2">
+                                    ${progFarmers.map(f => `<option value="${f.id}" ${f.id === selectedFarmer.id ? 'selected' : ''}>${f.id} (${f.name})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Farm Coverage (Acres)</label>
+                                <input type="number" id="gps-coverage" step="0.1" value="${(selectedFarmer.coverageAcres || selectedFarmer.declared).toFixed(1)}" class="w-full bg-[#121212] border border-neutral-600 text-white text-xs rounded-lg px-3 py-2">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <button type="button" onclick="capturePortalGPS()" class="border border-emerald-500 text-emerald-400 font-semibold text-xs px-3 py-2 rounded-lg">Capture Device GPS</button>
+                            <span id="gps-status-text" class="ml-2 text-xs text-emerald-400">Status: Ready</span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-[11px] font-semibold text-amber-400 mb-1">External GPS App Coordinate Paste Box</label>
+                            <textarea id="gps-external-coords" rows="2" placeholder="Paste coordinates from external GPS app..." class="w-full bg-[#121212] border border-neutral-600 text-neutral-300 text-xs rounded-lg px-3 py-2"></textarea>
+                        </div>
+                        <button type="button" onclick="submitPlotVerification()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2 rounded-lg">Submit & Lock Coverage</button>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs mt-6">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
+                                <tr>
+                                    <th class="px-5 py-3">Farmer</th>
+                                    <th class="px-5 py-3">GPS</th>
+                                    <th class="px-5 py-3">Coverage</th>
+                                    <th class="px-5 py-3">Verification</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${progFarmers.map(f => `
+                                    <tr>
+                                        <td class="px-5 py-3.5 font-bold">${f.id} — ${f.name}</td>
+                                        <td class="px-5 py-3.5 font-mono">${f.gps}</td>
+                                        <td class="px-5 py-3.5 font-mono font-bold">${(f.coverageAcres || f.declared).toFixed(1)} ac</td>
+                                        <td class="px-5 py-3.5 font-semibold">${f.status}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (appState.activeModule === 'fieldops') {
+                const totalMileage = appState.fieldLogs.reduce((s, x) => s + x.mileage, 0);
+                const totalBilled = appState.fieldLogs.reduce((s, x) => s + x.serviceCost + x.visitBill, 0);
+                container.innerHTML = `
+                    <h1 class="text-xl font-extrabold text-slate-900">Field Operations, Tractor Services & Billed Mileage</h1>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                        <form onsubmit="handleFieldLogSubmit(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end text-xs">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Farmer</label>
+                                <select id="fop-farmer" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                                    ${progFarmers.map(f => `<option value="${f.id}">${f.id} — ${f.name}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Activity</label>
+                                <select id="fop-act" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                                    <option value="Tractor Service">Tractor Service</option>
+                                    <option value="Weedicides">Weedicides</option>
+                                    <option value="Field Visit">Field Visit</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Mileage (km)</label>
+                                <input type="number" id="fop-km" step="0.1" value="12" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Billed Cost (GHS)</label>
+                                <input type="number" id="fop-cost" step="0.01" value="150" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                            </div>
+                            <button type="submit" class="bg-onyx-forest text-white font-bold py-2.5 px-4 rounded-xl">Log & Lock</button>
+                        </form>
+                        <div class="mt-4 text-xs font-bold text-slate-700">Cumulative Mileage: ${totalMileage.toFixed(1)} km • Cumulative Billed Finance: GHS ${totalBilled.toFixed(2)}</div>
+                    </div>
+                `;
+            } else if (appState.activeModule === 'inputs') {
+                container.innerHTML = `
+                    <h1 class="text-xl font-extrabold text-slate-900">Input Inventory (Increase / Decrease Stock)</h1>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+                        <form onsubmit="handleInventoryAdjust(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-3 items-end text-xs">
+                            <div class="sm:col-span-2">
+                                <label class="block font-semibold text-slate-700 mb-1">Item (Select or Type New) *</label>
+                                <input type="text" id="inv-item-input" list="inv-item-datalist" required placeholder="Select or type item name..." onchange="handleInventoryItemInputChange(this.value)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                                <datalist id="inv-item-datalist">
+                                    ${appState.inventory.map(i => `<option value="${i.item}">${i.item} (${i.stock} ${i.unit})</option>`).join('')}
+                                </datalist>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Unit (for new item)</label>
+                                <input type="text" id="inv-item-unit" value="units" placeholder="kg, L, bags, acres" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Adjust</label>
+                                <select id="inv-dir" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                                    <option value="inc">Increase (+)</option>
+                                    <option value="dec">Decrease (-)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Quantity *</label>
+                                <input type="number" id="inv-qty" step="0.1" min="0.1" value="20" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                            </div>
+                            <button type="submit" class="bg-onyx-forest hover:bg-onyx-forestHover text-white font-bold py-2.5 px-4 rounded-xl transition">Update Stock</button>
+                        </form>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100 text-xs">
+                            ${appState.inventory.map(i => `
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                    <span class="font-bold text-slate-800">${i.item}</span>
+                                    <span class="font-mono font-bold text-onyx-forest">${i.stock} ${i.unit}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (appState.activeModule === 'financing') {
+                const debits = appState.ledger.filter(x => x.type === 'Debit').reduce((s, x) => s + x.amount, 0);
+                const credits = appState.ledger.filter(x => x.type === 'Credit').reduce((s, x) => s + x.amount, 0);
+                container.innerHTML = `
+                    <h1 class="text-xl font-extrabold text-slate-900">Financing (Debit / Credit & Onyx Investment)</h1>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3 text-xs">
+                            <h3 class="font-bold text-sm">Add Onyx Commodities Investment Ltd Capital</h3>
+                            <div class="text-lg font-extrabold text-onyx-forest">Current Capital: GHS ${appState.onyxCapital.toLocaleString()}</div>
+                            <form onsubmit="handleOnyxInvestment(event)" class="flex gap-2">
+                                <input type="number" id="onyx-cap-add" step="0.01" placeholder="Amount (GHS)" required class="flex-1 border border-slate-300 rounded-xl px-3 py-2">
+                                <button type="submit" class="bg-onyx-forest text-white font-bold px-4 py-2 rounded-xl">Add Investment</button>
+                            </form>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3 text-xs">
+                            <h3 class="font-bold text-sm">Post Debit / Credit Entry</h3>
+                            <div>Debits: <strong>GHS ${debits.toFixed(2)}</strong> • Credits: <strong>GHS ${credits.toFixed(2)}</strong> • Balance: <strong>GHS ${(debits - credits).toFixed(2)}</strong></div>
+                            <form onsubmit="handleLedgerPost(event)" class="grid grid-cols-3 gap-2">
+                                <select id="led-type" class="border border-slate-300 rounded-xl px-2 py-2">
+                                    <option value="Debit">Debit</option>
+                                    <option value="Credit">Credit</option>
+                                </select>
+                                <input type="number" id="led-amt" step="0.01" placeholder="GHS" required class="border border-slate-300 rounded-xl px-2 py-2">
+                                <button type="submit" class="bg-amber-500 text-black font-bold rounded-xl px-3 py-2">Post & Lock</button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            } else if (appState.activeModule === 'harvest') {
+                const existingLots = [...new Set([
+                    'LOT-SAV-2026-01',
+                    ...appState.harvests.map(h => h.lot).filter(Boolean)
+                ])];
+                container.innerHTML = `
+                    <h1 class="text-xl font-extrabold text-slate-900">Harvest Intake vs. Offtake Balance</h1>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs text-xs space-y-4">
+                        <div class="flex flex-wrap gap-6">
+                            <div>Intake: <strong>${appState.intakeKg} kg</strong></div>
+                            <div>Offtake: <strong>${appState.offtakeKg} kg</strong></div>
+                            <div>Balance: <strong class="text-onyx-forest">${(appState.intakeKg - appState.offtakeKg).toFixed(1)} kg</strong></div>
+                        </div>
+                        <form onsubmit="recordPortalHarvest(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-3 items-end">
+                            <div class="sm:col-span-2">
+                                <label class="block font-semibold text-slate-700 mb-1">Farmer</label>
+                                <select id="harv-farmer" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                                    ${progFarmers.map(f => `<option value="${f.id}">${f.name} (${f.group || 'No group'})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Lot ID (Select or Type)</label>
+                                <input type="text" id="harv-lot" list="harv-lot-datalist" value="${existingLots[0] || 'LOT-2026-01'}" required placeholder="e.g., LOT-SAV-2026-02" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                                <datalist id="harv-lot-datalist">
+                                    ${existingLots.map(lot => `<option value="${lot}"></option>`).join('')}
+                                </datalist>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Gross (kg)</label>
+                                <input type="number" id="harv-gross" value="255" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Tare (kg)</label>
+                                <input type="number" id="harv-tare" value="5" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                            </div>
+                            <button type="submit" class="bg-onyx-forest text-white font-bold py-2.5 px-4 rounded-xl">Record Intake</button>
+                        </form>
+                    </div>
+                `;
+            } else if (appState.activeModule === 'commercial') {
+                const commTotal = appState.commercials.reduce((s, c) => s + c.total, 0);
+                container.innerHTML = `
+                    <h1 class="text-xl font-extrabold text-slate-900">Commercials (Price per Kilo & Group Origin)</h1>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs text-xs space-y-4">
+                        <form onsubmit="handleCommercialAdd(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Originating Group</label>
+                                <select id="comm-grp" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                                    ${progGroups.map(g => `<option value="${g.code}">${g.code} — ${g.name}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Weight (kg)</label>
+                                <input type="number" id="comm-kg" step="0.1" value="200" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Price / kg (GHS)</label>
+                                <input type="number" id="comm-price" step="0.01" value="15.00" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                            </div>
+                            <button type="submit" class="bg-onyx-forest text-white font-bold py-2.5 px-4 rounded-xl">Add & Accumulate</button>
+                        </form>
+                        <div class="font-bold text-slate-800">Accumulated Commercial Value: GHS ${commTotal.toFixed(2)}</div>
+                    </div>
+                `;
+            } else if (appState.activeModule === 'complaints') {
+                container.innerHTML = `
+                    <h1 class="text-xl font-extrabold text-slate-900">Form 09: Confidential Complaints & Farmer Lookup</h1>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs text-xs space-y-3">
+                        <label class="block font-bold text-slate-700">Search Farmer Name, ID or Group</label>
+                        <input type="text" id="farmer-lookup-input" oninput="renderLookupMatches()" placeholder="e.g., Amina, OSSP-SAV-0001, GRP-SAV-01" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                        <div id="farmer-lookup-output" class="space-y-2 pt-2"></div>
+                    </div>
+                `;
+                renderLookupMatches();
+            } else if (appState.activeModule === 'reports') {
+                container.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <h1 class="text-xl font-extrabold text-slate-900">Reports, Charts & PDF Export</h1>
+                        <button type="button" onclick="window.print()" class="bg-onyx-forest text-white text-xs font-bold px-4 py-2.5 rounded-xl no-print">Print / Save PDF</button>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs text-xs space-y-2">
+                        <div><strong>Farmers:</strong> ${progFarmers.length} • <strong>Groups:</strong> ${progGroups.length} • <strong>Harvest Net:</strong> ${totalHarvestKg} kg • <strong>Intake vs Offtake:</strong> ${(appState.intakeKg - appState.offtakeKg).toFixed(1)} kg</div>
+                    </div>
+                `;
+            } else if (appState.activeModule === 'audit') {
+                container.innerHTML = `
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <h1 class="text-xl font-extrabold text-slate-900">Admin & Audit Trail</h1>
+                        <button type="button" onclick="toggleDeviceRevocation()" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white">${appState.deviceRevoked ? 'Restore Device' : 'Revoke Field Device'}</button>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
+                                <tr><th class="px-5 py-3">Time</th><th class="px-5 py-3">Actor</th><th class="px-5 py-3">Event</th><th class="px-5 py-3">Detail</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${appState.auditLogs.map(l => `<tr><td class="px-5 py-3 font-mono">${l.time}</td><td class="px-5 py-3 font-bold">${l.actor}</td><td class="px-5 py-3 font-mono">${l.event}</td><td class="px-5 py-3">${l.detail}</td></tr>`).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+        }
+
+        function toggleVerifiedFarmerCheckbox(farmerId) {
+            if (!farmerId) return;
+            const cb = document.getElementById(`vf-cb-${farmerId}`);
+            if (cb) cb.checked = true;
+        }
+
+        function matchTypedVerifiedFarmer(typedVal) {
+            if (!typedVal) return;
+            const match = appState.farmers.find(f =>
+                f.status === 'Verified' &&
+                !f.group &&
+                (`${f.name} (${f.id})`.toLowerCase() === typedVal.trim().toLowerCase() ||
+                 f.name.toLowerCase() === typedVal.trim().toLowerCase() ||
+                 f.id.toLowerCase() === typedVal.trim().toLowerCase())
+            );
+            if (match) {
+                const cb = document.getElementById(`vf-cb-${match.id}`);
+                if (cb) cb.checked = true;
+                const dd = document.getElementById('g-verified-dropdown');
+                if (dd) dd.value = match.id;
+            }
+        }
+
+        async function startCameraCapture() {
+            const video = document.getElementById('reg-camera-video');
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Camera Unavailable', 'Opening device camera/file picker instead.', 'warn');
+                document.getElementById('reg-modal-photo').click();
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
+                });
+                appState.cameraStream = stream;
+                video.srcObject = stream;
+                video.classList.remove('hidden');
+                document.getElementById('btn-open-camera').classList.add('hidden');
+                document.getElementById('btn-snap-photo').classList.remove('hidden');
+                document.getElementById('btn-stop-camera').classList.remove('hidden');
+            } catch (err) {
+                showToast('Camera Fallback', 'Opening device camera/file picker instead.', 'warn');
+                document.getElementById('reg-modal-photo').click();
+            }
+        }
+
+        function snapCameraPhoto() {
+            const video = document.getElementById('reg-camera-video');
+            const canvas = document.getElementById('reg-camera-canvas');
+            const preview = document.getElementById('reg-photo-preview');
+            if (!video.videoWidth) return;
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            appState.capturedPhotoDataUrl = dataUrl;
+            preview.src = dataUrl;
+            preview.classList.remove('hidden');
+            document.getElementById('reg-photo-name').innerText = 'Picture snapped from camera';
+            stopCameraCapture();
+        }
+
+        function stopCameraCapture() {
+            if (appState.cameraStream) {
+                appState.cameraStream.getTracks().forEach(t => t.stop());
+                appState.cameraStream = null;
+            }
+            const video = document.getElementById('reg-camera-video');
+            video.srcObject = null;
+            video.classList.add('hidden');
+            document.getElementById('btn-open-camera').classList.remove('hidden');
+            document.getElementById('btn-snap-photo').classList.add('hidden');
+            document.getElementById('btn-stop-camera').classList.add('hidden');
+        }
+
+        function previewRegPhoto(e) {
+            const f = e.target.files[0];
+            if (!f) return;
+            document.getElementById('reg-photo-name').innerText = `Attached: ${f.name}`;
+            const reader = new FileReader();
+            reader.onload = () => {
+                appState.capturedPhotoDataUrl = reader.result;
+                const img = document.getElementById('reg-photo-preview');
+                img.src = reader.result;
+                img.classList.remove('hidden');
+            };
+            reader.readAsDataURL(f);
+        }
+
+        function openRegisterModal() {
+            if (!appState.currentUser || !appState.currentUser.canRegister) {
+                showToast('Role Limit', 'Your role cannot register farmers.', 'error');
+                return;
+            }
+            document.getElementById('modal-register').classList.remove('hidden');
+        }
+
+        function closeRegisterModal() {
+            stopCameraCapture();
+            document.getElementById('modal-register').classList.add('hidden');
+        }
+
+        function submitPortalFarmer(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-modal-name').value.trim();
+            const phone = document.getElementById('reg-modal-phone').value.trim();
+            const idType = document.getElementById('reg-modal-id-type').value;
+            const idNo = document.getElementById('reg-modal-id-no').value.trim();
+            const comm = document.getElementById('reg-modal-comm').value.trim();
+            const dist = document.getElementById('reg-modal-dist').value.trim();
+            const acres = parseFloat(document.getElementById('reg-modal-acres').value) || 3.0;
+            const newId = `OSSP-F-${String(appState.farmers.length + 1).padStart(4, '0')}`;
+
+            appState.farmers.unshift({
+                id: newId,
+                prog: appState.activeProgramme,
+                name,
+                phone,
+                idType,
+                idNo,
+                comm: `${comm}, ${dist}`,
+                group: null,
+                declared: acres,
+                verified: 0,
+                coverageAcres: acres,
+                gps: '9.6250° N, 0.8240° W',
+                photo: appState.capturedPhotoDataUrl,
+                status: 'Pending Verification',
+                consent: true,
+                locked: true,
+                submittedBy: appState.currentUser.name
+            });
+            appState.capturedPhotoDataUrl = null;
+            logAudit('FORM_01_REGISTERED', newId, `${name} (${idType}: ${idNo}) registered and locked.`);
+            savePersistedState();
+            closeRegisterModal();
+            e.target.reset();
+            document.getElementById('reg-photo-preview').classList.add('hidden');
+            document.getElementById('reg-photo-name').innerText = '';
+            renderActiveModule();
+            showToast('Farmer Registered', `${name} (${newId}) registered & locked.`);
+        }
+
+        function handleCreateGroup(e) {
+            e.preventDefault();
+            const name = document.getElementById('g-name').value.trim();
+            const comm = document.getElementById('g-comm').value.trim();
+            const dist = document.getElementById('g-dist').value.trim();
+            const km = parseFloat(document.getElementById('g-km').value) || 0;
+            const prog = document.getElementById('g-prog').value;
+            const checkedIds = Array.from(document.querySelectorAll('input[name="g-verified-members"]:checked')).map(cb => cb.value);
+
+            if (checkedIds.length > 7) {
+                showToast('Max 7 Members', 'Select at most 7 verified farmers per group.', 'warn');
+                return;
+            }
+
+            const code = `GRP-${comm.substring(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
+            appState.groups.unshift({ code, prog, name, community: `${comm}, ${dist}`, km, members: 0, target: 7, cumulativeHarvestKg: 0 });
+
+            checkedIds.forEach(fid => {
+                const farmer = appState.farmers.find(f => f.id === fid && f.status === 'Verified');
+                if (farmer) farmer.group = code;
+            });
+
+            syncGroupMemberCounts();
+            appState.activeProgramme = prog;
+            document.getElementById('portal-prog-switcher').value = prog;
+            logAudit('FORM_02_GROUP_CREATE', code, `Created ${name} (${comm}, ${dist}) • ${km.toFixed(1)} km with ${checkedIds.length} verified member(s).`);
+            savePersistedState();
+            e.target.reset();
+            renderActiveModule();
+            showToast('Group Created', `${name} (${code}) • ${km.toFixed(1)} km with ${checkedIds.length} verified member(s).`);
+        }
+
+        function updateGpsFormFromSelect() {
+            const f = appState.farmers.find(x => x.id === document.getElementById('gps-farmer-select').value);
+            if (f) document.getElementById('gps-coverage').value = (f.coverageAcres || f.declared).toFixed(1);
+        }
+
+        function capturePortalGPS() {
+            const coords = `${(9.40 + Math.random() * 0.25).toFixed(4)}° N, ${(0.80 + Math.random() * 0.30).toFixed(4)}° W`;
+            document.getElementById('gps-external-coords').value = coords;
+            document.getElementById('gps-status-text').innerText = `Captured: ${coords}`;
+        }
+
+        function submitPlotVerification() {
+            const f = appState.farmers.find(x => x.id === document.getElementById('gps-farmer-select').value);
+            if (!f) return;
+            const cov = parseFloat(document.getElementById('gps-coverage').value) || f.declared;
+            const ext = document.getElementById('gps-external-coords').value.trim();
+            if (ext) f.gps = ext;
+            f.coverageAcres = cov;
+            f.verified = cov;
+            f.status = 'Verified';
+            f.locked = true;
+            syncGroupMemberCounts();
+            logAudit('FORM_03_COVERAGE_LOCKED', f.id, `${cov.toFixed(1)} ac mapped & verified (${f.gps}).`);
+            savePersistedState();
+            renderActiveModule();
+            showToast('Verified & Locked', `${f.name} — ${cov.toFixed(1)} ac verified.`);
+        }
+
+        function handleFieldLogSubmit(e) {
+            e.preventDefault();
+            const farmerId = document.getElementById('fop-farmer').value;
+            const activity = document.getElementById('fop-act').value;
+            const mileage = parseFloat(document.getElementById('fop-km').value) || 0;
+            const cost = parseFloat(document.getElementById('fop-cost').value) || 0;
+            appState.fieldLogs.unshift({ farmerId, activity, serviceCost: cost, mileage, visitBill: 0, locked: true });
+            appState.ledger.unshift({ farmerId, type: 'Debit', amount: cost, note: `${activity} (${mileage} km)`, locked: true });
+            logAudit('FIELD_OP_LOCKED', farmerId, `${activity}: ${mileage} km, GHS ${cost.toFixed(2)}`);
+            savePersistedState();
+            renderActiveModule();
+            showToast('Field Log Locked', `${activity} recorded.`);
+        }
+
+        function handleInventoryAdjust(e) {
+            e.preventDefault();
+            const rawName = document.getElementById('inv-item-input').value.trim();
+            const customUnit = (document.getElementById('inv-item-unit')?.value || 'units').trim();
+            const dir = document.getElementById('inv-dir').value;
+            const qty = parseFloat(document.getElementById('inv-qty').value) || 0;
+            if (!rawName || qty <= 0) return;
+
+            let item = appState.inventory.find(i => i.item.toLowerCase() === rawName.toLowerCase());
+            if (!item) {
+                if (dir === 'dec') {
+                    showToast('New Item Cannot Decrease', `Cannot decrease stock for new item "${rawName}" with 0 initial stock.`, 'warn');
+                    return;
+                }
+                item = { item: rawName, stock: 0, unit: customUnit || 'units' };
+                appState.inventory.push(item);
+            }
+
+            item.stock = dir === 'inc' ? item.stock + qty : Math.max(0, item.stock - qty);
+            logAudit('INVENTORY_ADJUST', item.item, `${dir === 'inc' ? '+' : '-'}${qty} ${item.unit}`);
+            savePersistedState();
+            renderActiveModule();
+            showToast('Stock Updated', `${item.item}: ${item.stock} ${item.unit}`);
+        }
+
+        function handleOnyxInvestment(e) {
+            e.preventDefault();
+            const add = parseFloat(document.getElementById('onyx-cap-add').value) || 0;
+            appState.onyxCapital += add;
+            logAudit('ONYX_INVESTMENT', 'ONYX-CAP', `Added GHS ${add.toFixed(2)} to Onyx Commodities Investment Ltd`);
+            savePersistedState();
+            renderActiveModule();
+            showToast('Onyx Capital Updated', `Total: GHS ${appState.onyxCapital.toLocaleString()}`);
+        }
+
+        function handleLedgerPost(e) {
+            e.preventDefault();
+            const type = document.getElementById('led-type').value;
+            const amount = parseFloat(document.getElementById('led-amt').value) || 0;
+            appState.ledger.unshift({ farmerId: 'OSSP-SAV-0001', type, amount, note: `${type} entry`, locked: true });
+            logAudit('LEDGER_LOCKED', 'OSSP-SAV-0001', `${type} GHS ${amount.toFixed(2)}`);
+            savePersistedState();
+            renderActiveModule();
+            showToast('Ledger Posted & Locked', `${type} GHS ${amount.toFixed(2)}`);
+        }
+
+        function recordPortalHarvest(e) {
+            e.preventDefault();
+            const farmerId = document.getElementById('harv-farmer').value;
+            const lotCode = (document.getElementById('harv-lot')?.value || 'LOT-2026-01').trim();
+            const gross = parseFloat(document.getElementById('harv-gross').value) || 0;
+            const tare = parseFloat(document.getElementById('harv-tare').value) || 0;
+            const net = Math.max(0, gross - tare);
+            const f = appState.farmers.find(x => x.id === farmerId);
+            appState.intakeKg += net;
+            if (f && f.group) {
+                const grp = appState.groups.find(g => g.code === f.group);
+                if (grp) grp.cumulativeHarvestKg = (grp.cumulativeHarvestKg || 0) + net;
+            }
+            appState.harvests.unshift({ receipt: `RCP-${Date.now().toString().slice(-4)}`, prog: appState.activeProgramme, farmerId, farmerName: f ? f.name : farmerId, lot: lotCode, gross, tare, net, locked: true });
+            logAudit('HARVEST_LOCKED', farmerId, `Net ${net} kg intake in ${lotCode}`);
+            savePersistedState();
+            renderActiveModule();
+            showToast('Harvest Recorded', `${net} kg added to intake & group cumulative.`);
+        }
+
+        function handleCommercialAdd(e) {
+            e.preventDefault();
+            const groupCode = document.getElementById('comm-grp').value;
+            const kg = parseFloat(document.getElementById('comm-kg').value) || 0;
+            const pricePerKg = parseFloat(document.getElementById('comm-price').value) || 0;
+            const total = kg * pricePerKg;
+            appState.commercials.unshift({ groupCode, kg, pricePerKg, total });
+            logAudit('COMMERCIAL_LOT', groupCode, `${kg} kg @ GHS ${pricePerKg}/kg = GHS ${total.toFixed(2)}`);
+            savePersistedState();
+            renderActiveModule();
+            showToast('Commercial Lot Added', `Group ${groupCode}: GHS ${total.toFixed(2)}`);
+        }
+
+        function renderLookupMatches() {
+            const q = (document.getElementById('farmer-lookup-input')?.value || '').trim().toLowerCase();
+            const out = document.getElementById('farmer-lookup-output');
+            if (!out) return;
+            const list = appState.farmers.filter(f => !q || f.name.toLowerCase().includes(q) || f.id.toLowerCase().includes(q) || (f.group && f.group.toLowerCase().includes(q)));
+            out.innerHTML = list.map(f => {
+                const comps = appState.complaints.filter(c => c.farmerId === f.id);
+                return `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                    <div class="font-bold text-slate-900">${f.name} (${f.id}) • Status: ${f.status} • Group: ${f.group || 'None'}</div>
+                    <div class="text-slate-600 mt-1">Phone: ${f.phone} • ${f.idType}: ${f.idNo} • ${f.comm} • Coverage: ${(f.coverageAcres || f.declared).toFixed(1)} ac</div>
+                    <div class="text-amber-700 font-semibold mt-1">Complaints: ${comps.length ? comps.map(c => `${c.id} (${c.category} - ${c.status})`).join(', ') : 'None'}</div>
+                </div>`;
+            }).join('') || '<div class="text-slate-400">No matches.</div>';
+        }
+
+        function toggleDeviceRevocation() {
+            appState.deviceRevoked = !appState.deviceRevoked;
+            savePersistedState();
+            renderActiveModule();
+        }
+
+        function openFieldAppSimulator() {
+            if (!appState.currentUser || !appState.currentUser.canUseFieldApp) {
+                showToast('Role Limit', 'Field App is restricted to Field Officers and Community Farmer Coordinators (CFC).', 'error');
+                return;
+            }
+            if (appState.deviceRevoked) {
+                showToast('Device Revoked', 'Blocked by Admin.', 'error');
+                return;
+            }
+            updateNetworkBadges();
+            renderAndroidLocalList();
+            document.getElementById('modal-field-app').classList.remove('hidden');
+        }
+
+        function closeFieldAppSimulator() {
+            document.getElementById('modal-field-app').classList.add('hidden');
+        }
+
+        function toggleAndroidNetwork() {
+            appState.androidOnline = document.getElementById('android-online-toggle').checked;
+            appState.isOnline = appState.androidOnline;
+            updateNetworkBadges();
+            if (appState.androidOnline) {
+                autoSyncAllPending();
+            }
+        }
+
+        function captureMobileGPS() {
+            document.getElementById('mob-gps-readout').innerText = `${(9.42 + Math.random() * 0.2).toFixed(4)}° N, ${(0.81 + Math.random() * 0.25).toFixed(4)}° W (3.0 ac)`;
+        }
+
+        function saveOfflineMobileRecord() {
+            const name = document.getElementById('mob-name').value.trim();
+            if (!name) return;
+            appState.localOfflineQueue.unshift({
+                tempId: `LOC-${Math.floor(100 + Math.random() * 900)}`,
+                prog: appState.activeProgramme,
+                name,
+                comm: document.getElementById('mob-comm').value,
+                gps: document.getElementById('mob-gps-external').value.trim() || document.getElementById('mob-gps-readout').innerText,
+                state: 'Saved Locally'
+            });
+            document.getElementById('mob-name').value = '';
+            savePersistedState();
+            renderAndroidLocalList();
+            if (appState.androidOnline && navigator.onLine) {
+                autoSyncAllPending();
+            }
+        }
+
+        function renderAndroidLocalList() {
+            const pending = appState.localOfflineQueue.filter(i => i.state !== 'Synced').length;
+            document.getElementById('android-pending-count').innerText = pending;
+            document.getElementById('sidebar-queue-badge').innerText = pending;
+            document.getElementById('android-local-list').innerHTML = appState.localOfflineQueue.map(i => `
+                <div class="bg-[#1E1E1E] border border-neutral-800 rounded-xl p-3 flex justify-between items-center">
+                    <div><div class="font-bold text-white">${i.name}</div><div class="text-[10px] text-neutral-400">${i.comm}</div></div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-400">${i.state} • 🔒</span>
+                </div>
+            `).join('');
+        }
+
+        function syncAndroidToServer() {
+            if (!appState.androidOnline || !navigator.onLine) {
+                showToast('Offline', 'Enable Online toggle or connect to the internet to sync.', 'warn');
+                return;
+            }
+            autoSyncAllPending();
+        }
+
+        renderRegisteredAccountsList();
+        renderAndroidLocalList();
+        updateNetworkBadges();
+        updateUserUI();
+        if (navigator.onLine) {
+            autoSyncAllPending(true);
+        }
+    </script>
+</body>
+</html>
